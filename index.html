@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2744">
+  <meta name="description" content="Portal Konfirmasi Jadwal Penerimaan Barang Distributor">
+  <title>Konfirmasi Jadwal Distributor</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root{
+      --navy:#092541;--navy2:#123e66;--blue:#1598e8;--cyan:#35d5e8;
+      --green:#21d477;--ink:#f7fbff;--muted:#c5d8e8;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Inter,Segoe UI,Arial,sans-serif}
+    body{
+      min-height:100vh;color:var(--ink);overflow-x:hidden;
+      background:
+        radial-gradient(ellipse at 16% 72%,rgba(27,204,126,.24),transparent 31%),
+        radial-gradient(ellipse at 86% 18%,rgba(35,161,239,.34),transparent 34%),
+        linear-gradient(125deg,#071b30 0%,#0c3152 48%,#164c70 100%);
+      display:flex;flex-direction:column;
+    }
+    .ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+    .glow{position:absolute;border-radius:50%;filter:blur(2px);opacity:.7}
+    .glow.one{width:440px;height:440px;left:-170px;bottom:-180px;background:radial-gradient(circle,#17c97855,transparent 70%)}
+    .glow.two{width:560px;height:560px;right:-210px;top:-250px;background:radial-gradient(circle,#27a9ff55,transparent 70%)}
+    .grid{position:absolute;inset:0;opacity:.10;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+    header{position:relative;z-index:1;width:min(1220px,calc(100% - 44px));margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:13px}
+    .brandmark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#28c7f2,#1169d4);box-shadow:0 8px 25px #008ce955}
+    .brandmark svg{width:25px;height:25px}
+    .brandname{font-weight:850;letter-spacing:.5px;font-size:17px}
+    .brandtag{font-size:10px;letter-spacing:2.2px;color:#a9c9df;margin-top:3px}
+    .topnote{font-size:11px;color:#c3d8e8;border:1px solid #ffffff24;background:#ffffff0b;padding:9px 13px;border-radius:999px}
+    main{position:relative;z-index:1;flex:1;display:grid;place-items:center;padding:45px 22px 58px}
+    .layout{width:min(1120px,100%);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px}
+    .intro{padding:12px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:999px;border:1px solid #ffffff27;background:#ffffff0c;color:#c8e8f5;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:#35e58b;box-shadow:0 0 12px #35e58b}
+    h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-1.8px;margin:22px 0 16px;font-weight:900}
+    h1 span{color:#38e58a;text-shadow:0 0 28px #27d87845}
+    .lead{max-width:520px;color:#c3d8e8;font-size:15px;line-height:1.75;margin:0}
+    .features{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .feature{font-size:11px;color:#d7e8f4;background:#ffffff0d;border:1px solid #ffffff1c;padding:9px 12px;border-radius:9px}
+    .feature b{color:#54e69b;margin-right:5px}
+    .portal{position:relative;padding:13px;border-radius:28px;background:linear-gradient(145deg,#ffffff30,#ffffff0b);border:1px solid #ffffff65;box-shadow:0 28px 80px #020e1d77,inset 0 1px 0 #ffffff75;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .portal-inner{border-radius:20px;padding:30px 28px 26px;background:linear-gradient(145deg,#0c3859dd,#092b47e8);border:1px solid #ffffff20;text-align:center}
+    .portal-kicker{font-size:11px;color:#9fc9e2;letter-spacing:2px;text-transform:uppercase}
+    .portal-title{font-size:25px;font-weight:900;margin:9px 0 5px}
+    .portal-desc{font-size:12px;color:#b7d0e2;margin:0 0 23px}
+    .app-card{display:block;text-decoration:none;color:white;width:min(285px,100%);margin:0 auto;padding:24px 18px 20px;border-radius:23px;background:linear-gradient(150deg,#08a94e,#006a39 72%);border:1px solid #8affb8;box-shadow:0 0 0 1px #2eff8b55,0 0 26px #16e87966,inset 0 1px 0 #ffffff65;transition:transform .22s ease,box-shadow .22s ease}
+    .app-card:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 0 0 1px #8affb8,0 0 42px #16e87999,inset 0 1px 0 #ffffff85}
+    .app-icon{width:86px;height:86px;border:2px solid #7dffb0;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;background:#005d33a8;box-shadow:0 0 20px #20ff8b45}
+    .app-icon svg{width:47px;height:47px}
+    .app-name{font-size:18px;font-weight:900;letter-spacing:.2px}
+    .app-sub{font-size:10px;color:#c8ffdd;margin-top:5px}
+    .enter{width:43px;height:43px;margin:17px auto 0;border-radius:50%;border:2px solid #9affc0;display:grid;place-items:center;font-size:24px;line-height:1;box-shadow:0 0 15px #36ff9455}
+    .hint{font-size:11px;color:#c5dce9;margin:18px 0 0}
+    footer{position:relative;z-index:1;text-align:center;color:#9cb8cc;font-size:10px;padding:0 15px 18px;letter-spacing:.3px}
+    @media(max-width:800px){
+      header{width:calc(100% - 28px);margin-top:14px}
+      main{padding:38px 16px 42px}
+      .layout{grid-template-columns:1fr;gap:26px;max-width:560px}
+      .intro{text-align:center;padding:0}
+      .lead{margin:0 auto}
+      .features{justify-content:center;margin-top:20px}
+      h1{font-size:clamp(34px,9vw,48px);margin:18px 0 12px}
+      .portal{max-width:480px;width:100%;margin:auto}
+      .topnote{display:none}
+    }
+    @media(max-width:420px){
+      .brandname{font-size:14px}.brandtag{font-size:8px;letter-spacing:1.5px}
+      .brandmark{width:40px;height:40px}
+      .portal-inner{padding:25px 17px 21px}
+      .portal-title{font-size:22px}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="glow one"></div><div class="glow two"></div><div class="grid"></div></div>
+  <header>
+    <div class="brand">
+      <div class="brandmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h14v15H5z" stroke="white" stroke-width="1.7"/><path d="M8 8h8M8 11h8M8 14h5" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div><div class="brandname">DISTRIBUTOR PORTAL</div><div class="brandtag">HOLIDAY SCHEDULE MANAGEMENT</div></div>
+    </div>
+    <div class="topnote">Portal Konfirmasi Jadwal Penerimaan Barang</div>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="intro">
+        <div class="eyebrow"><span class="dot"></span> DISTRIBUTOR HOLIDAY SCHEDULE</div>
+        <h1>Konfirmasi Jadwal <span>Distributor</span></h1>
+        <p class="lead">Selamat datang di portal konfirmasi jadwal penerimaan barang. Silakan masuk untuk memperbarui informasi jadwal distributor selama periode libur Natal dan Tahun Baru.</p>
+        <div class="features">
+          <div class="feature"><b>✓</b> Input jadwal langsung</div>
+          <div class="feature"><b>✓</b> Update real-time</div>
+          <div class="feature"><b>✓</b> Rekap terpusat</div>
+        </div>
+      </section>
+
+      <section class="portal" aria-label="Aplikasi">
+        <div class="portal-inner">
+          <div class="portal-kicker">Welcome to</div>
+          <div class="portal-title">DISTRIBUTOR SCHEDULE</div>
+          <p class="portal-desc">Satu portal untuk seluruh konfirmasi distributor</p>
+          <a class="app-card" href="https://script.google.com/macros/s/AKfycbwhnAbhg6dj9Rvwvi5jwGouzfu7cZJU6Ek8AUydUVBkkKdgeTUGQttTLxMzMy_tBmBv/exec" target="_blank" rel="noopener noreferrer">
+            <div class="app-icon">
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M8 27 32 9l24 18v28H8V27Z" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M23 55V35h18v20M15 29h34" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M27 40h4v5h-4zm7 0h4v5h-4z" fill="white"/>
+              </svg>
+            </div>
+            <div class="app-name">KONFIRMASI JADWAL</div>
+            <div class="app-sub">DISTRIBUTOR HOLIDAY SCHEDULE</div>
+            <div class="enter" aria-hidden="true">→</div>
+          </a>
+          <p class="hint">Klik kartu untuk membuka sistem konfirmasi jadwal</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>© 2026 Distributor Holiday Schedule · Internal Portal</footer>
+</body>
+</html>
